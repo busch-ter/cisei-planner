@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cisei-features-sdk"
+version = "0.1.1"
+description = "Independent Python and Jupyter SDK for CISEI link-features"
+requires-python = ">=3.10"
+dependencies = ["requests>=2.28", "Pillow>=9"]
+readme = "README.md"
+
+[project.optional-dependencies]
+notebook = ["ipython>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

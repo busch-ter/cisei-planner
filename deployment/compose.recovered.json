@@ -1,0 +1,72 @@
+{
+    "services": {
+        "network-service": {
+            "image": "cisei/network-service:dev-20261128-r1",
+            "ports": [
+                {
+                    "mode": "ingress",
+                    "host_ip": "0.0.0.0",
+                    "target": 8080,
+                    "published": "8090",
+                    "protocol": "tcp"
+                }
+            ],
+            "networks": {
+                "cisei-internal": {
+                    "aliases": [
+                        "network-service",
+                        "cisei-planning-stack-network-service-1"
+                    ]
+                }
+            },
+            "restart": "unless-stopped",
+            "environment": {
+                "PLANNING_FEATURES_BASE_URL": "${PLANNING_FEATURES_BASE_URL:?required}",
+                "PLANNING_MAX_IDLE_SECONDS": "${PLANNING_MAX_IDLE_SECONDS:?required}"
+            }
+        },
+        "planning-service": {
+            "image": "cisei/features-service:dev-20261127-r1",
+            "expose": [
+                "8080"
+            ],
+            "networks": {
+                "cisei-internal": {
+                    "aliases": [
+                        "planning-service",
+                        "features"
+                    ]
+                }
+            },
+            "volumes": [
+                {
+                    "type": "volume",
+                    "source": "features-home",
+                    "target": "/workspaces/planning_service/home",
+                    "volume": {}
+                }
+            ],
+            "restart": "unless-stopped",
+            "environment": {
+                "LOCAL_HOME_FOLDER": "${LOCAL_HOME_FOLDER:?required}",
+                "MINIO_ACCESS_KEY": "${MINIO_ACCESS_KEY:?required}",
+                "MINIO_BUCKET": "${MINIO_BUCKET:?required}",
+                "MINIO_DEM_ROOT_KEY": "${MINIO_DEM_ROOT_KEY:?required}",
+                "MINIO_ENDPOINT": "${MINIO_ENDPOINT:?required}",
+                "MINIO_HOME_FOLDER": "${MINIO_HOME_FOLDER:?required}",
+                "MINIO_SECRET_KEY": "${MINIO_SECRET_KEY:?required}"
+            }
+        }
+    },
+    "networks": {
+        "cisei-internal": {
+            "name": "cisei-planning-stack_cisei-internal",
+            "driver": "bridge"
+        }
+    },
+    "volumes": {
+        "features-home": {
+            "name": "cisei-planning-stack_features-home"
+        }
+    }
+}
