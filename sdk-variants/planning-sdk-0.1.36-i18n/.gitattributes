@@ -1,0 +1,4 @@
+# Preserve the exact bytes of the reconstructed SDK.
+*.py -text -whitespace -filter -ident
+METADATA.original -text -whitespace -filter -ident
+pyproject.toml -text -filter -ident
